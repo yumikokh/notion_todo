@@ -392,6 +392,61 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showNotificationBadge => 'Show notification badge';
 
   @override
+  String get dailyReminders => 'Daily reminders';
+
+  @override
+  String get morningReminder => 'Morning reminder';
+
+  @override
+  String get eveningReminder => 'Evening reminder';
+
+  @override
+  String get morningReminderTitle => 'Good morning';
+
+  @override
+  String get morningReminderBody => 'Check your tasks for today';
+
+  @override
+  String get eveningReminderTitle => 'Evening check-in';
+
+  @override
+  String get eveningReminderBody => 'Review today and plan for tomorrow';
+
+  @override
+  String get notificationPermissionDenied => 'Notifications are disabled';
+
+  @override
+  String get openSystemSettings => 'Open settings';
+
+  @override
+  String get taskReminders => 'Task reminders';
+
+  @override
+  String get taskReminderDescription =>
+      'Get notified before each task\'s due time';
+
+  @override
+  String get taskReminderLeadTime => 'Notify me';
+
+  @override
+  String get leadTimeSameDayMorning => 'Same day at 9:00 AM';
+
+  @override
+  String get leadTimeOneHourBefore => '1 hour before';
+
+  @override
+  String get leadTimeFifteenMinBefore => '15 minutes before';
+
+  @override
+  String get leadTimeAtDueTime => 'At due time';
+
+  @override
+  String get taskReminderTitle => 'Task reminder';
+
+  @override
+  String get proFeature => 'Pro';
+
+  @override
   String get select_time => 'Select time';
 
   @override

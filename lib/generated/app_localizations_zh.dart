@@ -379,6 +379,60 @@ class AppLocalizationsZh extends AppLocalizations {
   String get showNotificationBadge => '顯示通知徽章';
 
   @override
+  String get dailyReminders => '每日提醒';
+
+  @override
+  String get morningReminder => '早晨提醒';
+
+  @override
+  String get eveningReminder => '晚間提醒';
+
+  @override
+  String get morningReminderTitle => '早安';
+
+  @override
+  String get morningReminderBody => '查看今天的任務';
+
+  @override
+  String get eveningReminderTitle => '晚間回顧';
+
+  @override
+  String get eveningReminderBody => '回顧今天並規劃明天';
+
+  @override
+  String get notificationPermissionDenied => '通知已關閉';
+
+  @override
+  String get openSystemSettings => '開啟設定';
+
+  @override
+  String get taskReminders => '任務提醒';
+
+  @override
+  String get taskReminderDescription => '在每個任務到期前收到通知';
+
+  @override
+  String get taskReminderLeadTime => '提醒時間';
+
+  @override
+  String get leadTimeSameDayMorning => '當天上午 9:00';
+
+  @override
+  String get leadTimeOneHourBefore => '提前 1 小時';
+
+  @override
+  String get leadTimeFifteenMinBefore => '提前 15 分鐘';
+
+  @override
+  String get leadTimeAtDueTime => '到期時';
+
+  @override
+  String get taskReminderTitle => '任務提醒';
+
+  @override
+  String get proFeature => 'Pro';
+
+  @override
   String get select_time => '選擇時間';
 
   @override
@@ -1088,6 +1142,60 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get showNotificationBadge => '顯示通知徽章';
+
+  @override
+  String get dailyReminders => '每日提醒';
+
+  @override
+  String get morningReminder => '早晨提醒';
+
+  @override
+  String get eveningReminder => '晚間提醒';
+
+  @override
+  String get morningReminderTitle => '早安';
+
+  @override
+  String get morningReminderBody => '查看今天的任務';
+
+  @override
+  String get eveningReminderTitle => '晚間回顧';
+
+  @override
+  String get eveningReminderBody => '回顧今天並規劃明天';
+
+  @override
+  String get notificationPermissionDenied => '通知已關閉';
+
+  @override
+  String get openSystemSettings => '開啟設定';
+
+  @override
+  String get taskReminders => '任務提醒';
+
+  @override
+  String get taskReminderDescription => '在每個任務到期前收到通知';
+
+  @override
+  String get taskReminderLeadTime => '提醒時間';
+
+  @override
+  String get leadTimeSameDayMorning => '當天上午 9:00';
+
+  @override
+  String get leadTimeOneHourBefore => '提前 1 小時';
+
+  @override
+  String get leadTimeFifteenMinBefore => '提前 15 分鐘';
+
+  @override
+  String get leadTimeAtDueTime => '到期時';
+
+  @override
+  String get taskReminderTitle => '任務提醒';
+
+  @override
+  String get proFeature => 'Pro';
 
   @override
   String get select_time => '選擇時間';

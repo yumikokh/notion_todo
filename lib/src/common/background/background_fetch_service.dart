@@ -1,14 +1,18 @@
 import 'package:background_fetch/background_fetch.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_app_badger/flutter_app_badger.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:flutter/services.dart';
+import 'package:tanzaku_todo/generated/app_localizations.dart';
 
-import '../../notion/common/filter_type.dart';
 import '../../notion/api/notion_task_api.dart';
+import '../../notion/common/filter_type.dart';
+import '../../settings/settings_service.dart';
 import '../../widget/widget_service.dart';
-import '../utils/notion_converter.dart';
 import '../error.dart';
+import '../notification/reminder_scheduler.dart';
+import '../utils/notion_converter.dart';
 
 /// バックグラウンドフェッチ処理を管理するサービスクラス
 class BackgroundFetchService {
@@ -95,7 +99,44 @@ class BackgroundFetchService {
       await FlutterAppBadger.removeBadge();
     }
 
+    // タスクリマインダーの洗い替え (有効時のみ)
+    await _syncTaskReminders(prefs, tasks);
+
     print(
         "[BackgroundFetch] Tasks refreshed successfully: ${tasks.length} tasks");
+  }
+
+  /// バックグラウンドで起動されるため、Riverpod を使わず SharedPreferences から
+  /// 直接設定を読んで [ReminderScheduler.syncTaskReminders] を呼ぶ。
+  /// Pro 判定はアプリ側で設定変更時に行うため、ここでは enabled フラグだけ尊重する。
+  static Future<void> _syncTaskReminders(
+    SharedPreferences prefs,
+    List tasks,
+  ) async {
+    try {
+      final enabled =
+          prefs.getBool(SettingsService.taskReminderEnabledSharedKey) ?? false;
+      if (!enabled) return;
+
+      final leadTimeName =
+          prefs.getString(SettingsService.taskReminderLeadTimeSharedKey);
+      final leadTime = TaskLeadTime.values.firstWhere(
+        (e) => e.name == leadTimeName,
+        orElse: () => TaskLeadTime.atDueTime,
+      );
+
+      final languageCode = prefs.getString('locale') ?? 'en';
+      final l = await AppLocalizations.delegate.load(Locale(languageCode));
+
+      await ReminderScheduler.defaultService().syncTaskReminders(
+        tasks: tasks.cast(),
+        enabled: true,
+        leadTime: leadTime,
+        l: l,
+      );
+    } catch (e, stackTrace) {
+      print("[BackgroundFetch] syncTaskReminders failed: $e");
+      Sentry.captureException(e, stackTrace: stackTrace);
+    }
   }
 }

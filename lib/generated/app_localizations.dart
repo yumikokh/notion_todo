@@ -781,6 +781,114 @@ abstract class AppLocalizations {
   /// **'Show notification badge'**
   String get showNotificationBadge;
 
+  /// No description provided for @dailyReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminders'**
+  String get dailyReminders;
+
+  /// No description provided for @morningReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning reminder'**
+  String get morningReminder;
+
+  /// No description provided for @eveningReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening reminder'**
+  String get eveningReminder;
+
+  /// No description provided for @morningReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get morningReminderTitle;
+
+  /// No description provided for @morningReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your tasks for today'**
+  String get morningReminderBody;
+
+  /// No description provided for @eveningReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening check-in'**
+  String get eveningReminderTitle;
+
+  /// No description provided for @eveningReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Review today and plan for tomorrow'**
+  String get eveningReminderBody;
+
+  /// No description provided for @notificationPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are disabled'**
+  String get notificationPermissionDenied;
+
+  /// No description provided for @openSystemSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSystemSettings;
+
+  /// No description provided for @taskReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Task reminders'**
+  String get taskReminders;
+
+  /// No description provided for @taskReminderDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Get notified before each task\'s due time'**
+  String get taskReminderDescription;
+
+  /// No description provided for @taskReminderLeadTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me'**
+  String get taskReminderLeadTime;
+
+  /// No description provided for @leadTimeSameDayMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Same day at 9:00 AM'**
+  String get leadTimeSameDayMorning;
+
+  /// No description provided for @leadTimeOneHourBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'1 hour before'**
+  String get leadTimeOneHourBefore;
+
+  /// No description provided for @leadTimeFifteenMinBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'15 minutes before'**
+  String get leadTimeFifteenMinBefore;
+
+  /// No description provided for @leadTimeAtDueTime.
+  ///
+  /// In en, this message translates to:
+  /// **'At due time'**
+  String get leadTimeAtDueTime;
+
+  /// No description provided for @taskReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Task reminder'**
+  String get taskReminderTitle;
+
+  /// No description provided for @proFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro'**
+  String get proFeature;
+
   /// No description provided for @select_time.
   ///
   /// In en, this message translates to:

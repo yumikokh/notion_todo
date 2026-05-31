@@ -399,6 +399,62 @@ class AppLocalizationsEs extends AppLocalizations {
   String get showNotificationBadge => 'Mostrar insignia de notificación';
 
   @override
+  String get dailyReminders => 'Recordatorios diarios';
+
+  @override
+  String get morningReminder => 'Recordatorio matutino';
+
+  @override
+  String get eveningReminder => 'Recordatorio nocturno';
+
+  @override
+  String get morningReminderTitle => 'Buenos días';
+
+  @override
+  String get morningReminderBody => 'Revisa tus tareas de hoy';
+
+  @override
+  String get eveningReminderTitle => 'Repaso de la tarde';
+
+  @override
+  String get eveningReminderBody => 'Revisa el día de hoy y planifica mañana';
+
+  @override
+  String get notificationPermissionDenied =>
+      'Las notificaciones están desactivadas';
+
+  @override
+  String get openSystemSettings => 'Abrir ajustes';
+
+  @override
+  String get taskReminders => 'Recordatorios de tareas';
+
+  @override
+  String get taskReminderDescription =>
+      'Recibe un aviso antes de la fecha de vencimiento de cada tarea';
+
+  @override
+  String get taskReminderLeadTime => 'Avisarme';
+
+  @override
+  String get leadTimeSameDayMorning => 'El mismo día a las 9:00';
+
+  @override
+  String get leadTimeOneHourBefore => '1 hora antes';
+
+  @override
+  String get leadTimeFifteenMinBefore => '15 minutos antes';
+
+  @override
+  String get leadTimeAtDueTime => 'A la hora de vencimiento';
+
+  @override
+  String get taskReminderTitle => 'Recordatorio de tarea';
+
+  @override
+  String get proFeature => 'Pro';
+
+  @override
   String get select_time => 'Seleccionar hora';
 
   @override

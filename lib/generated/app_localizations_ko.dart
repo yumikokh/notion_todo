@@ -382,6 +382,60 @@ class AppLocalizationsKo extends AppLocalizations {
   String get showNotificationBadge => '알림 배지 표시';
 
   @override
+  String get dailyReminders => '매일 리마인더';
+
+  @override
+  String get morningReminder => '아침 리마인더';
+
+  @override
+  String get eveningReminder => '저녁 리마인더';
+
+  @override
+  String get morningReminderTitle => '좋은 아침이에요';
+
+  @override
+  String get morningReminderBody => '오늘의 할 일을 확인하세요';
+
+  @override
+  String get eveningReminderTitle => '저녁 점검';
+
+  @override
+  String get eveningReminderBody => '오늘을 돌아보고 내일을 계획하세요';
+
+  @override
+  String get notificationPermissionDenied => '알림이 비활성화되어 있습니다';
+
+  @override
+  String get openSystemSettings => '설정 열기';
+
+  @override
+  String get taskReminders => '작업 리마인더';
+
+  @override
+  String get taskReminderDescription => '각 작업의 마감 시간 전에 알림을 받습니다';
+
+  @override
+  String get taskReminderLeadTime => '알림 시점';
+
+  @override
+  String get leadTimeSameDayMorning => '당일 오전 9시';
+
+  @override
+  String get leadTimeOneHourBefore => '1시간 전';
+
+  @override
+  String get leadTimeFifteenMinBefore => '15분 전';
+
+  @override
+  String get leadTimeAtDueTime => '마감 시간에';
+
+  @override
+  String get taskReminderTitle => '작업 리마인더';
+
+  @override
+  String get proFeature => 'Pro';
+
+  @override
   String get select_time => '시간 선택';
 
   @override

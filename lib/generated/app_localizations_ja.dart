@@ -382,6 +382,60 @@ class AppLocalizationsJa extends AppLocalizations {
   String get showNotificationBadge => '通知バッジを表示';
 
   @override
+  String get dailyReminders => '毎日のリマインダー';
+
+  @override
+  String get morningReminder => '朝のリマインダー';
+
+  @override
+  String get eveningReminder => '夜のリマインダー';
+
+  @override
+  String get morningReminderTitle => 'おはようございます';
+
+  @override
+  String get morningReminderBody => '今日のタスクを確認しましょう';
+
+  @override
+  String get eveningReminderTitle => '今日のふりかえり';
+
+  @override
+  String get eveningReminderBody => '今日を振り返って、明日の準備をしましょう';
+
+  @override
+  String get notificationPermissionDenied => '通知が無効になっています';
+
+  @override
+  String get openSystemSettings => '設定を開く';
+
+  @override
+  String get taskReminders => 'タスクの期限通知';
+
+  @override
+  String get taskReminderDescription => '期限前にタスクの通知を受け取ります';
+
+  @override
+  String get taskReminderLeadTime => '通知タイミング';
+
+  @override
+  String get leadTimeSameDayMorning => '当日の朝9時';
+
+  @override
+  String get leadTimeOneHourBefore => '1時間前';
+
+  @override
+  String get leadTimeFifteenMinBefore => '15分前';
+
+  @override
+  String get leadTimeAtDueTime => '期限ちょうど';
+
+  @override
+  String get taskReminderTitle => 'タスクの期限';
+
+  @override
+  String get proFeature => 'Pro';
+
+  @override
   String get select_time => '時間を選択';
 
   @override

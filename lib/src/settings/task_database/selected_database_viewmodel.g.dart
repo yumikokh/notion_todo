@@ -178,7 +178,7 @@ class _PropertiesProviderElement
 }
 
 String _$selectedDatabaseViewModelHash() =>
-    r'fa673275107b3ec733b006a3ffbb35e1bada7b2d';
+    r'9e54487a92cda3ca07ddeb00ea36cfd5b9c54260';
 
 /// See also [SelectedDatabaseViewModel].
 @ProviderFor(SelectedDatabaseViewModel)

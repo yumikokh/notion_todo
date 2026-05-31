@@ -7,7 +7,7 @@ part of 'project_selection_viewmodel.dart';
 // **************************************************************************
 
 String _$projectSelectionViewModelHash() =>
-    r'a84bb9088aadd3da7638462fda21386b476d85b2';
+    r'5f2e3c91cb5ba3b59a28ff077aca58ffb8bac179';
 
 /// See also [ProjectSelectionViewModel].
 @ProviderFor(ProjectSelectionViewModel)

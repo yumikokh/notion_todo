@@ -5,16 +5,29 @@ import 'package:tanzaku_todo/generated/app_localizations.dart';
 import 'settings_service.dart';
 import '../common/analytics/analytics_service.dart';
 import '../common/mixins/settings_update_mixin.dart';
+import '../common/notification/notification_service.dart';
+import '../common/notification/reminder_scheduler.dart';
 
 class SettingsViewModel with ChangeNotifier, SettingsUpdateMixin {
   final SettingsService _settingsService;
   final AnalyticsService _analytics;
+  final ReminderScheduler _reminderScheduler;
 
-  SettingsViewModel(this._settingsService, this._analytics) {
+  SettingsViewModel(
+    this._settingsService,
+    this._analytics,
+    this._reminderScheduler,
+  ) {
     _themeMode = ThemeMode.system;
     _locale = const Locale('en');
     _wakelock = false;
     _soundEnabled = true;
+    _morningReminderEnabled = false;
+    _morningReminderTime = const TimeOfDay(hour: 8, minute: 0);
+    _eveningReminderEnabled = false;
+    _eveningReminderTime = const TimeOfDay(hour: 21, minute: 0);
+    _taskReminderEnabled = false;
+    _taskReminderLeadTime = TaskLeadTime.atDueTime;
     _loadSettings();
   }
 
@@ -27,6 +40,15 @@ class SettingsViewModel with ChangeNotifier, SettingsUpdateMixin {
     _continuousTaskAddition =
         await _settingsService.loadContinuousTaskAddition();
     _soundEnabled = await _settingsService.loadSoundEnabled();
+    _morningReminderEnabled =
+        await _settingsService.loadMorningReminderEnabled();
+    _morningReminderTime = await _settingsService.loadMorningReminderTime();
+    _eveningReminderEnabled =
+        await _settingsService.loadEveningReminderEnabled();
+    _eveningReminderTime = await _settingsService.loadEveningReminderTime();
+    _taskReminderEnabled = await _settingsService.loadTaskReminderEnabled();
+    _taskReminderLeadTime =
+        await _settingsService.loadTaskReminderLeadTime();
     notifyListeners();
   }
 
@@ -166,6 +188,174 @@ class SettingsViewModel with ChangeNotifier, SettingsUpdateMixin {
       ),
     );
   }
+
+  /// Morning Reminder
+  late bool _morningReminderEnabled;
+  bool get morningReminderEnabled => _morningReminderEnabled;
+  late TimeOfDay _morningReminderTime;
+  TimeOfDay get morningReminderTime => _morningReminderTime;
+
+  /// 朝リマインダーの ON/OFF。
+  /// ON 時に権限が未取得なら [NotificationService.requestPermissions] を呼ぶ。
+  /// 権限拒否された場合は false を返し、値も false のままにする。
+  Future<bool> updateMorningReminderEnabled(
+    bool value,
+    AppLocalizations l,
+  ) async {
+    if (value && !await _ensurePermissionGranted()) {
+      return false;
+    }
+    await updateBoolSetting(
+      newValue: value,
+      currentValue: _morningReminderEnabled,
+      updateFunction: (v) => _morningReminderEnabled = v,
+      saveFunction: () =>
+          _settingsService.updateMorningReminderEnabled(value),
+      analyticsKey: 'morning_reminder_enabled',
+      logAnalytics: (key, v) => _analytics.logSettingsChanged(
+        settingName: key,
+        value: v,
+      ),
+    );
+    await _syncReminders(l);
+    return true;
+  }
+
+  Future<void> updateMorningReminderTime(
+    TimeOfDay value,
+    AppLocalizations l,
+  ) async {
+    await updateSetting<TimeOfDay>(
+      newValue: value,
+      currentValue: _morningReminderTime,
+      updateFunction: (v) => _morningReminderTime = v,
+      saveFunction: () => _settingsService.updateMorningReminderTime(value),
+      analyticsKey: 'morning_reminder_time',
+      logAnalytics: (key, _) => _analytics.logSettingsChanged(
+        settingName: key,
+        value: _formatTime(value),
+      ),
+    );
+    await _syncReminders(l);
+  }
+
+  /// Evening Reminder
+  late bool _eveningReminderEnabled;
+  bool get eveningReminderEnabled => _eveningReminderEnabled;
+  late TimeOfDay _eveningReminderTime;
+  TimeOfDay get eveningReminderTime => _eveningReminderTime;
+
+  Future<bool> updateEveningReminderEnabled(
+    bool value,
+    AppLocalizations l,
+  ) async {
+    if (value && !await _ensurePermissionGranted()) {
+      return false;
+    }
+    await updateBoolSetting(
+      newValue: value,
+      currentValue: _eveningReminderEnabled,
+      updateFunction: (v) => _eveningReminderEnabled = v,
+      saveFunction: () =>
+          _settingsService.updateEveningReminderEnabled(value),
+      analyticsKey: 'evening_reminder_enabled',
+      logAnalytics: (key, v) => _analytics.logSettingsChanged(
+        settingName: key,
+        value: v,
+      ),
+    );
+    await _syncReminders(l);
+    return true;
+  }
+
+  Future<void> updateEveningReminderTime(
+    TimeOfDay value,
+    AppLocalizations l,
+  ) async {
+    await updateSetting<TimeOfDay>(
+      newValue: value,
+      currentValue: _eveningReminderTime,
+      updateFunction: (v) => _eveningReminderTime = v,
+      saveFunction: () => _settingsService.updateEveningReminderTime(value),
+      analyticsKey: 'evening_reminder_time',
+      logAnalytics: (key, _) => _analytics.logSettingsChanged(
+        settingName: key,
+        value: _formatTime(value),
+      ),
+    );
+    await _syncReminders(l);
+  }
+
+  /// Task Reminder (Pro 限定)
+  late bool _taskReminderEnabled;
+  bool get taskReminderEnabled => _taskReminderEnabled;
+  late TaskLeadTime _taskReminderLeadTime;
+  TaskLeadTime get taskReminderLeadTime => _taskReminderLeadTime;
+
+  /// 権限チェック後に Pro 判定は呼び出し側の責務。
+  /// ON 時に権限が未取得なら要求する。
+  /// 権限が得られなかったら false を返して保存しない。
+  Future<bool> updateTaskReminderEnabled(bool value) async {
+    if (value && !await _ensurePermissionGranted()) {
+      return false;
+    }
+    await updateBoolSetting(
+      newValue: value,
+      currentValue: _taskReminderEnabled,
+      updateFunction: (v) => _taskReminderEnabled = v,
+      saveFunction: () => _settingsService.updateTaskReminderEnabled(value),
+      analyticsKey: 'task_reminder_enabled',
+      logAnalytics: (key, v) => _analytics.logSettingsChanged(
+        settingName: key,
+        value: v,
+      ),
+    );
+    return true;
+  }
+
+  Future<void> updateTaskReminderLeadTime(TaskLeadTime value) async {
+    await updateEnumSetting<TaskLeadTime>(
+      newValue: value,
+      currentValue: _taskReminderLeadTime,
+      updateFunction: (v) => _taskReminderLeadTime = v,
+      saveFunction: () => _settingsService.updateTaskReminderLeadTime(value),
+      analyticsKey: 'task_reminder_lead_time',
+      logAnalytics: (key, v) => _analytics.logSettingsChanged(
+        settingName: key,
+        value: v,
+      ),
+    );
+  }
+
+  /// ロケール変更時などに、現在の設定に従って通知予約を再同期する。
+  Future<void> resyncReminders(AppLocalizations l) => _syncReminders(l);
+
+  Future<void> _syncReminders(AppLocalizations l) async {
+    final settings = ReminderSettings(
+      morningEnabled: _morningReminderEnabled,
+      morningTime: _morningReminderTime,
+      eveningEnabled: _eveningReminderEnabled,
+      eveningTime: _eveningReminderTime,
+    );
+    await _reminderScheduler.syncDailyReminders(settings, l);
+  }
+
+  /// 通知権限が付与されているか確認し、未取得なら要求する。
+  /// 結果として許可されていれば true を返す。拒否されたら Analytics に記録して false。
+  Future<bool> _ensurePermissionGranted() async {
+    final status = await NotificationService.instance.getPermissionStatus();
+    if (status == NotificationPermissionStatus.granted) return true;
+
+    final granted = await NotificationService.instance.requestPermissions();
+    await _analytics.logSettingsChanged(
+      settingName: 'notification_permission_result',
+      value: granted ? 'granted' : 'denied',
+    );
+    return granted;
+  }
+
+  String _formatTime(TimeOfDay t) =>
+      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 }
 
 // MEMO: code-generatorで生成されるProviderはデフォルトで自動破棄が有効なため、appでListenableに適用できない
@@ -176,5 +366,6 @@ final settingsViewModelProvider = ChangeNotifierProvider<SettingsViewModel>(
   (ref) => SettingsViewModel(
     SettingsService(),
     ref.read(analyticsServiceProvider),
+    ReminderScheduler.defaultService(),
   ),
 );

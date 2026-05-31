@@ -400,6 +400,63 @@ class AppLocalizationsFr extends AppLocalizations {
   String get showNotificationBadge => 'Afficher le badge de notification';
 
   @override
+  String get dailyReminders => 'Rappels quotidiens';
+
+  @override
+  String get morningReminder => 'Rappel du matin';
+
+  @override
+  String get eveningReminder => 'Rappel du soir';
+
+  @override
+  String get morningReminderTitle => 'Bonjour';
+
+  @override
+  String get morningReminderBody => 'Consultez vos tâches du jour';
+
+  @override
+  String get eveningReminderTitle => 'Point du soir';
+
+  @override
+  String get eveningReminderBody =>
+      'Faites le bilan de la journée et planifiez demain';
+
+  @override
+  String get notificationPermissionDenied =>
+      'Les notifications sont désactivées';
+
+  @override
+  String get openSystemSettings => 'Ouvrir les réglages';
+
+  @override
+  String get taskReminders => 'Rappels de tâches';
+
+  @override
+  String get taskReminderDescription =>
+      'Soyez notifié avant l\'échéance de chaque tâche';
+
+  @override
+  String get taskReminderLeadTime => 'Me notifier';
+
+  @override
+  String get leadTimeSameDayMorning => 'Le jour même à 9h00';
+
+  @override
+  String get leadTimeOneHourBefore => '1 heure avant';
+
+  @override
+  String get leadTimeFifteenMinBefore => '15 minutes avant';
+
+  @override
+  String get leadTimeAtDueTime => 'À l\'heure d\'échéance';
+
+  @override
+  String get taskReminderTitle => 'Rappel de tâche';
+
+  @override
+  String get proFeature => 'Pro';
+
+  @override
   String get select_time => 'Sélectionner l\'heure';
 
   @override

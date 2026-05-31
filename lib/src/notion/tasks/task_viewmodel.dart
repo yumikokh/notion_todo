@@ -6,11 +6,13 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'dart:collection';
 
 import '../../common/error.dart';
+import '../../common/notification/reminder_scheduler.dart';
 import '../../common/snackbar/model/snackbar_state.dart';
 import '../../common/snackbar/snackbar.dart';
 import '../../helpers/date.dart';
 import '../../settings/settings_viewmodel.dart';
 import '../../settings/task_database/task_database_viewmodel.dart';
+import '../../subscription/subscription_viewmodel.dart';
 import '../common/filter_type.dart';
 import '../model/property.dart';
 import '../model/task.dart';
@@ -66,9 +68,34 @@ class TaskViewModel extends _$TaskViewModel
           ref.watch(settingsViewModelProvider).showNotificationBadge;
       _updateBadge(tasks, showBadge);
       _updateTodayWidget(tasks);
+      await _syncTaskReminders(tasks);
     }
 
     return tasks;
+  }
+
+  /// Pro ユーザーかつタスクリマインダー ON の場合のみ、今日のタスクを使って
+  /// 個別リマインダーを洗い替える。失敗は Sentry に送るが UI はブロックしない。
+  Future<void> _syncTaskReminders(List<Task> tasks) async {
+    try {
+      final settings = ref.read(settingsViewModelProvider);
+      if (!settings.taskReminderEnabled) return;
+
+      final canAccessPro = ref
+          .read(subscriptionViewModelProvider.notifier)
+          .canAccessPremiumFeature();
+      if (!canAccessPro) return;
+
+      final l = await AppLocalizations.delegate.load(settings.locale);
+      await ReminderScheduler.defaultService().syncTaskReminders(
+        tasks: tasks,
+        enabled: true,
+        leadTime: settings.taskReminderLeadTime,
+        l: l,
+      );
+    } catch (e, st) {
+      Sentry.captureException(e, stackTrace: st);
+    }
   }
 
   bool showDueDate(Task task) {

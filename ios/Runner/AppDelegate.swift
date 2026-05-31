@@ -1,5 +1,6 @@
 import Flutter
 import UIKit
+import UserNotifications
 import home_widget
 
 @main
@@ -11,6 +12,12 @@ import home_widget
     // HomeWidgetのプラグイン登録コールバックを設定
     HomeWidgetBackgroundWorker.setPluginRegistrantCallback { registry in
       GeneratedPluginRegistrant.register(with: registry)
+    }
+
+    // flutter_local_notifications がフォアグラウンドでも通知を表示できるように、
+    // UNUserNotificationCenter の delegate を FlutterAppDelegate 自身に割り当てる。
+    if #available(iOS 10.0, *) {
+      UNUserNotificationCenter.current().delegate = self
     }
 
     GeneratedPluginRegistrant.register(with: self)

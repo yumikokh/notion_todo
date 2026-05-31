@@ -11,6 +11,7 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 
 import 'src/common/background/background_fetch_service.dart';
 import 'src/common/error.dart';
+import 'src/common/notification/notification_service.dart';
 import 'src/app.dart';
 import 'src/env/env.dart';
 import 'src/widget/widget_service.dart';
@@ -38,6 +39,9 @@ void main() async {
 
   // ウィジェットの初期化
   await WidgetService.initialize(interactivityCallback);
+
+  // 通知サービス (ローカル通知 + タイムゾーン) の初期化
+  await NotificationService.instance.initialize();
 
   // BackgroundFetchの初期化
   await BackgroundFetchService.initialize();

@@ -6,7 +6,7 @@ part of 'task_viewmodel.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$taskViewModelHash() => r'ca53b26af825b8207068d696dd718d9dd92d0e83';
+String _$taskViewModelHash() => r'6c90fd4f280d9dec5dd92fd652b2aa948cd469e9';
 
 /// Copied from Dart SDK
 class _SystemHash {

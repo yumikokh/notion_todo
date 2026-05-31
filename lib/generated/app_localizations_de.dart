@@ -401,6 +401,63 @@ class AppLocalizationsDe extends AppLocalizations {
   String get showNotificationBadge => 'Benachrichtigungsabzeichen anzeigen';
 
   @override
+  String get dailyReminders => 'Tägliche Erinnerungen';
+
+  @override
+  String get morningReminder => 'Morgenerinnerung';
+
+  @override
+  String get eveningReminder => 'Abenderinnerung';
+
+  @override
+  String get morningReminderTitle => 'Guten Morgen';
+
+  @override
+  String get morningReminderBody => 'Sieh dir deine Aufgaben für heute an';
+
+  @override
+  String get eveningReminderTitle => 'Abend-Check-in';
+
+  @override
+  String get eveningReminderBody =>
+      'Blicke auf den Tag zurück und plane für morgen';
+
+  @override
+  String get notificationPermissionDenied =>
+      'Benachrichtigungen sind deaktiviert';
+
+  @override
+  String get openSystemSettings => 'Einstellungen öffnen';
+
+  @override
+  String get taskReminders => 'Aufgabenerinnerungen';
+
+  @override
+  String get taskReminderDescription =>
+      'Werde vor dem Fälligkeitstermin jeder Aufgabe benachrichtigt';
+
+  @override
+  String get taskReminderLeadTime => 'Benachrichtigen';
+
+  @override
+  String get leadTimeSameDayMorning => 'Am selben Tag um 9:00 Uhr';
+
+  @override
+  String get leadTimeOneHourBefore => '1 Stunde vorher';
+
+  @override
+  String get leadTimeFifteenMinBefore => '15 Minuten vorher';
+
+  @override
+  String get leadTimeAtDueTime => 'Zum Fälligkeitszeitpunkt';
+
+  @override
+  String get taskReminderTitle => 'Aufgabenerinnerung';
+
+  @override
+  String get proFeature => 'Pro';
+
+  @override
   String get select_time => 'Zeit auswählen';
 
   @override
