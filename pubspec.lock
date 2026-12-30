@@ -1057,10 +1057,10 @@ packages:
     dependency: "direct main"
     description:
       name: purchases_flutter
-      sha256: e62dba6e5bbe985797b6ff0fc00e0ce3188f6cd3983b9d5a1a89a3e40dc79f9f
+      sha256: "518bd7cfe266a592114e13bbe7384e4ab4a076412dbe3e84d972f73fde6d3b5c"
       url: "https://pub.dev"
     source: hosted
-    version: "9.10.1"
+    version: "10.2.3"
   recase:
     dependency: transitive
     description:
