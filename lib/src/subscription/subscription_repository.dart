@@ -77,7 +77,7 @@ class SubscriptionRepository {
       return plans;
     } catch (e, stackTrace) {
       // オフラインエラーと設定エラーは無視（ユーザー側の一時的な問題 or RevenueCat側の設定問題）
-      if (!_isIgnorableError(e)) {
+      if (!isIgnorableError(e)) {
         Sentry.captureException(e, stackTrace: stackTrace);
       }
       print('getAvailablePlans error: $e');
@@ -204,15 +204,18 @@ class SubscriptionRepository {
   }
 
   /// Sentryへの報告を無視すべきエラーかどうかを判定します
-  /// - オフラインエラー: ユーザー側の一時的な問題
+  /// - オフラインエラー・通信エラー: ユーザー側の一時的な問題
   /// - 設定エラー: RevenueCat側の設定問題（App Store Connectとの同期問題など）
-  bool _isIgnorableError(Object error) {
+  @visibleForTesting
+  static bool isIgnorableError(Object error) {
     if (error is PlatformException) {
       final details = error.details as Map<dynamic, dynamic>?;
       final readableErrorCode = details?['readableErrorCode'] as String?;
-      // オフラインエラー
+      // オフラインエラー・タイムアウトなどの通信エラー
       if (readableErrorCode == 'OFFLINE_CONNECTION_ERROR' ||
-          error.code == '35') {
+          readableErrorCode == 'NETWORK_ERROR' ||
+          error.code == '35' ||
+          error.code == '10') {
         return true;
       }
       // 設定エラー（App Store Connectから商品が取得できない場合など）

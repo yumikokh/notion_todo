@@ -59,6 +59,10 @@ class BackgroundFetchService {
       } else if (BackgroundConnectionException.isBackgroundConnectionError(e)) {
         // iOSがHTTP接続を閉じた場合のエラーは無視（リトライしても同じ状態の可能性が高い）
         print("[BackgroundFetch] Ignored Bad file descriptor error: $e");
+      } else if (e is NotionValidationException ||
+          e is NotionInvalidException) {
+        // 同時に起動するTaskViewModelが同じエラーを処理するため、ここでは報告しない
+        print("[BackgroundFetch] Ignored Notion settings error: $e");
       } else {
         print("[BackgroundFetch] Error refreshing tasks: $e");
         Sentry.captureException(e, stackTrace: stackTrace);

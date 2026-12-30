@@ -10,6 +10,10 @@ sealed class NotionErrorException implements Exception {
     required this.message,
   });
 
+  /// Sentryにはこの文字列が送られるため、原因がわかるようにコードと理由を含める
+  @override
+  String toString() => 'NotionErrorException($status $code): $message';
+
   /// JSONレスポンスがエラーオブジェクトかどうかを判定
   static bool isErrorResponse(Map<String, dynamic> json) {
     return json['object'] == object;
@@ -117,6 +121,7 @@ class BackgroundConnectionException implements Exception {
   });
 
   /// バックグラウンドでの一時的な接続エラーかどうかを判定
+  /// - ClientException: 通信そのものの失敗（Read failed、Connection reset by peerなど）
   /// - Bad file descriptor: iOSが接続を閉じた場合
   /// - Connection closed: データ受信中に接続が切れた場合
   /// - Failed host lookup: DNS解決失敗（ネットワーク接続なし）
@@ -125,7 +130,8 @@ class BackgroundConnectionException implements Exception {
   /// - Broken pipe: 接続が切断された状態でSVG書き込みを試みた場合
   static bool isBackgroundConnectionError(Object error) {
     final errorString = error.toString().toLowerCase();
-    return errorString.contains('bad file descriptor') ||
+    return errorString.contains('clientexception') ||
+        errorString.contains('bad file descriptor') ||
         errorString.contains('connection closed') ||
         errorString.contains('failed host lookup') ||
         errorString.contains('network is unreachable') ||
