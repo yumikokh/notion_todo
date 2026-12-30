@@ -66,7 +66,8 @@ class AnalyticsService {
     Map<String, Object>? parameters,
   }) async {
     await _analytics.logEvent(
-      name: 'error',
+      // 「error」はFirebaseの予約語で、使うとArgumentErrorになる
+      name: 'app_error',
       parameters: {
         'error_name': errorName,
         if (error != null) 'error_message': error.toString(),

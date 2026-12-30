@@ -24,7 +24,7 @@ part 'task_viewmodel.g.dart';
 
 @Riverpod(keepAlive: true)
 class TaskViewModel extends _$TaskViewModel
-    with DebouncedStateMixin<List<Task>> {
+    with DebouncedStateMixin<List<Task>?> {
   late TaskRepository? _taskRepository;
   late FilterType _filterType;
   late bool _hasCompleted;
@@ -34,6 +34,9 @@ class TaskViewModel extends _$TaskViewModel
   bool _isLoading = false;
   bool _showCompleted = false;
   bool get showCompleted => _showCompleted;
+
+  /// 表示中のタスクを取得したデータベースのID
+  String? _loadedDatabaseId;
 
   static final DateHelper d = DateHelper();
 
@@ -59,16 +62,26 @@ class TaskViewModel extends _$TaskViewModel
     // もしpageSize以上のタスクがあったとき、「showCompleted」と「Load more」の不整合がおきるがいったん無視
     _hasCompleted = filterType == FilterType.today;
 
-    final tasks = await _fetchTasks(isFirstFetch: true);
+    var tasks = await _fetchTasks(isFirstFetch: true);
+    if (tasks != null) {
+      _loadedDatabaseId = taskDatabase.id;
+    } else if (_loadedDatabaseId != null &&
+        _loadedDatabaseId != taskDatabase.id) {
+      // 別のデータベースに切り替えた直後は、前のデータベースのタスクを残さない
+      tasks = [];
+    }
 
     if (isToday) {
       final showBadge =
           ref.watch(settingsViewModelProvider).showNotificationBadge;
-      _updateBadge(tasks, showBadge);
-      _updateTodayWidget(tasks);
+      if (tasks != null) {
+        _updateBadge(tasks, showBadge);
+        _updateTodayWidget(tasks);
+      }
     }
 
-    return tasks;
+    // 通信できなかったときは、前回のタスク・バッジ・ウィジェットをそのまま残す
+    return tasks ?? state.value ?? [];
   }
 
   bool showDueDate(Task task) {
@@ -113,6 +126,7 @@ class TaskViewModel extends _$TaskViewModel
 
     try {
       final tasks = await _fetchTasks();
+      if (tasks == null) return;
       state = AsyncValue.data([...currentTasks, ...tasks]);
 
       try {
@@ -131,7 +145,8 @@ class TaskViewModel extends _$TaskViewModel
     operation(); // 即時実行するようにする
   }
 
-  Future<List<Task>> _fetchTasks({bool isFirstFetch = false}) async {
+  /// タスクを取得する。通信できなかったときはnullを返す
+  Future<List<Task>?> _fetchTasks({bool isFirstFetch = false}) async {
     final taskService = _taskRepository;
     if (taskService == null) {
       return [];
@@ -151,7 +166,7 @@ class TaskViewModel extends _$TaskViewModel
       } catch (e, stackTrace) {
         // バックグラウンドでの接続エラーは無視（iOSが接続を閉じた場合）
         if (BackgroundConnectionException.isBackgroundConnectionError(e)) {
-          return [];
+          return null;
         }
 
         final snackbar = ref.read(snackbarProvider.notifier);
@@ -159,13 +174,17 @@ class TaskViewModel extends _$TaskViewModel
             ref.read(taskDatabaseViewModelProvider.notifier);
         final analytics = ref.read(analyticsServiceProvider);
 
-        Sentry.captureException(e, stackTrace: stackTrace);
+        // 404（アクセス権がない・削除済み）は再設定を案内して解決するため、報告しない
+        if (e is! NotionInvalidException) {
+          Sentry.captureException(e, stackTrace: stackTrace);
+        }
 
         if (e is NotionErrorException) {
           switch (e) {
             // MEMO: IDベースでリクエストしているため、プロパティが削除されない限り起こらないはず
             case NotionValidationException():
-              snackbar.show(l.not_found_property, type: SnackbarType.error);
+              snackbar.show("${l.not_found_property} ${l.re_set_database}",
+                  type: SnackbarType.error);
               break;
             case NotionInvalidException():
               taskDatabaseViewModel.clear();
@@ -176,11 +195,15 @@ class TaskViewModel extends _$TaskViewModel
               snackbar.show(l.task_fetch_failed, type: SnackbarType.error);
               break;
           }
-          await analytics.logError(
-            e.code,
-            error: e.message,
-            parameters: {'status_code': e.status},
-          );
+          try {
+            await analytics.logError(
+              e.code,
+              parameters: {'status_code': e.status},
+            );
+          } catch (analyticsError) {
+            // アナリティクスのエラーは無視して処理を続行
+            print('Analytics error: $analyticsError');
+          }
         } else {
           // その他のエラー処理
           snackbar.show(l.task_fetch_failed, type: SnackbarType.error);

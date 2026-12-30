@@ -130,11 +130,11 @@ PODS:
   - PurchasesHybridCommon (18.14.1):
     - RevenueCat (= 5.78.0)
   - RevenueCat (5.78.0)
-  - Sentry/HybridSDK (8.56.2)
-  - sentry_flutter (9.9.1):
+  - Sentry/HybridSDK (8.58.4)
+  - sentry_flutter (9.30.2):
     - Flutter
     - FlutterMacOS
-    - Sentry/HybridSDK (= 8.56.2)
+    - Sentry/HybridSDK (= 8.58.4)
   - shared_preferences_foundation (0.0.1):
     - Flutter
     - FlutterMacOS
@@ -261,8 +261,8 @@ SPEC CHECKSUMS:
   purchases_flutter: 2a0d83f30b9edb29e1e1e43cddbb08b4e6579792
   PurchasesHybridCommon: 825e4e748b62c919bc4cb4032b0d1e452409bd74
   RevenueCat: f3641992451c1426da8d8d1466cec3bbdb765962
-  Sentry: b53951377b78e21a734f5dc8318e333dbfc682d7
-  sentry_flutter: d44ce25f0ed7b944b885c5d34883092a3e6b2aa9
+  Sentry: 5321d74bdd28d6f6f8beaa1ca06f1fdc746bff49
+  sentry_flutter: b60235af8a621bfbeb0861fa0ed229e6b29ad72f
   shared_preferences_foundation: 5086985c1d43c5ba4d5e69a4e8083a389e2909e6
   sqflite_darwin: 5a7236e3b501866c1c9befc6771dfd73ffb8702d
   TSBackgroundFetch: 18918b6449a1e3f01eb0f5b44d6d79ce6160a5a5

@@ -46,4 +46,4 @@ final class TaskRepositoryProvider
   }
 }
 
-String _$taskRepositoryHash() => r'7945ae5f184c6b8803ad669d2e837ae8fc072ee5';
+String _$taskRepositoryHash() => r'87dbcb01f4c68efbc2b45b7de50ff3d86a675c98';

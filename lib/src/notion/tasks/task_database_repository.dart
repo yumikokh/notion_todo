@@ -57,27 +57,31 @@ class TaskDatabaseRepository {
           orElse: () => throw Exception('Property not found: $targetId'));
     }
 
+    // 任意のプロパティは、Notion側で削除されたり種類が変わったりしていたら設定から外す
+    // （残すと全体の更新に失敗し、古い名前での問い合わせが400エラーになり続けるため）
+    T? findOptionalProperty<T extends Property>(String? targetId) =>
+        latestDatabase.properties
+            .whereType<T>()
+            .where((p) => p.id == targetId)
+            .firstOrNull;
+
     final titleProperty =
         findProperty(savedDatabase.title.id, latestDatabase.properties);
     var statusProperty =
         findProperty(savedDatabase.status.id, latestDatabase.properties);
     final dateProperty =
         findProperty(savedDatabase.date.id, latestDatabase.properties);
-    final priorityProperty = savedDatabase.priority != null
-        ? findProperty(savedDatabase.priority!.id, latestDatabase.properties)
-        : null;
-    final projectProperty = savedDatabase.project != null
-        ? findProperty(savedDatabase.project!.id, latestDatabase.properties)
-        : null;
+    final priorityProperty =
+        findOptionalProperty<SelectProperty>(savedDatabase.priority?.id);
+    final projectProperty =
+        findOptionalProperty<RelationProperty>(savedDatabase.project?.id);
 
     if (titleProperty is! TitleProperty ||
         dateProperty is! DateProperty ||
         (statusProperty is! CheckboxProperty &&
-            statusProperty is! StatusProperty) ||
-        (priorityProperty is! SelectProperty?) ||
-        (projectProperty is! RelationProperty?)) {
+            statusProperty is! StatusProperty)) {
       throw Exception(
-          'Property types do not match ${titleProperty.type.name} ${dateProperty.type.name} ${statusProperty.type.name} ${priorityProperty?.type.name} ${projectProperty?.type.name}');
+          'Property types do not match ${titleProperty.type.name} ${dateProperty.type.name} ${statusProperty.type.name}');
     }
 
     final updatedStatusProperty =

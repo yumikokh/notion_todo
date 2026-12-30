@@ -276,7 +276,10 @@ class StatusCompleteStatusProperty extends StatusProperty
       name: newStatusProperty.name,
       status: newStatusProperty.status,
       todoOption: findOptionById(savedStatus.todoOption?.id),
-      inProgressOption: findOptionById(savedStatus.inProgressOption?.id),
+      // 進行中は任意のため、削除されていたら未設定に戻す
+      inProgressOption: newStatusProperty.status.options
+          .where((option) => option.id == savedStatus.inProgressOption?.id)
+          .firstOrNull,
       completeOption: findOptionById(savedStatus.completeOption?.id),
     );
   }

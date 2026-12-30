@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:tanzaku_todo/src/common/error.dart';
 
 void main() {
@@ -76,6 +77,40 @@ void main() {
 
       expect(() => NotionErrorException.fromJson(nonErrorJson),
           throwsA(isA<FormatException>()));
+    });
+  });
+
+  test('Notionのエラーは、コードと理由が文字列に含まれる', () {
+    const exception = NotionValidationException(
+        code: 'validation_error', message: 'Could not find sort property');
+
+    // Sentryにはこの文字列が送られるため、原因がわかる内容にする
+    expect(exception.toString(),
+        'NotionErrorException(400 validation_error): Could not find sort property');
+  });
+
+  group('BackgroundConnectionException.isBackgroundConnectionError', () {
+    test('HTTP通信そのものの失敗は、一時的な通信エラーとして扱う', () {
+      for (final message in [
+        'Read failed',
+        'Connection reset by peer',
+        "Can't assign requested address",
+        'Connection closed before full header was received',
+      ]) {
+        expect(
+            BackgroundConnectionException.isBackgroundConnectionError(
+                http.ClientException(message)),
+            isTrue,
+            reason: message);
+      }
+    });
+
+    test('Notionが返したエラーは、通信エラーとして扱わない', () {
+      expect(
+          BackgroundConnectionException.isBackgroundConnectionError(
+              const NotionValidationException(
+                  code: 'validation_error', message: 'Invalid request')),
+          isFalse);
     });
   });
 }
